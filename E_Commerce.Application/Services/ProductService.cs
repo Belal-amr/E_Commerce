@@ -1,7 +1,8 @@
 ﻿using AutoMapper;
+using E_Commerce.Application.Common;
 using E_Commerce.Application.Contracts;
 using E_Commerce.Application.DTOs;
-using E_Commerce.Application.Common;
+using E_Commerce.Application.Specifications;
 using E_Commerce.Domain.Contract;
 using System;
 using System.Collections.Generic;
