@@ -17,9 +17,9 @@ namespace E_Commerce.API.Controllers
             this.productService = productService;
         }
         [HttpGet]
-        public async Task<ActionResult<Result<IReadOnlyList<ProductDto>>>>GetAllProducts(CancellationToken ct)
+        public async Task<ActionResult<Result<IReadOnlyList<ProductDto>>>>GetAllProducts([FromQuery]ProductQueryParams queryParams, CancellationToken ct)
         {
-            var result = await productService.GetAllProductsAsync(ct);
+            var result = await productService.GetAllProductsAsync(queryParams, ct);
             return Ok(result);
         } 
         [HttpGet("{id}")]

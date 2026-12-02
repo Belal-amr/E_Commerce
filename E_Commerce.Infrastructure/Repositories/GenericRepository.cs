@@ -1,6 +1,7 @@
 ﻿using E_Commerce.Domain.Common;
 using E_Commerce.Domain.Contract;
 using E_Commerce.Infrastructure.Data;
+using E_Commerce.Infrastructure.Specifications;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using System;
@@ -22,10 +23,33 @@ namespace E_Commerce.Infrastructure.Repositories
 
 
         public async Task<IReadOnlyList<TEntity>> GetAllAsync(bool asNoTracking = false, CancellationToken ct = default)
-        => asNoTracking ? await dbContext.Set<TEntity>().AsNoTracking().ToListAsync(ct) : await dbContext.Set<TEntity>().ToListAsync(ct);
+        => asNoTracking ? 
+            await dbContext.Set<TEntity>().AsNoTracking().ToListAsync(ct) 
+          : await dbContext.Set<TEntity>().ToListAsync(ct);
+
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, TKey> spec, CancellationToken ct = default)
+        {
+            //IQueryable<TEntity> query = dbContext.Set<TEntity>(); //Entry Point  //dbcontext.Products
+            //if(spec != null && spec.IncludeExpressions.Any())
+            //{
+            //    foreach (var expression in spec.IncludeExpressions)
+            //    {
+            //        query = query.Include(expression);
+            //    }
+            //}
+
+            var query = SpecificationEvaluator.CreateQuery(dbContext.Set<TEntity>(), spec);
+            return await query.ToListAsync(ct);
+        }
 
         public async Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default)
         => await dbContext.Set<TEntity>().FindAsync(id, ct);
+
+        public async Task<TEntity?> GetByIdAsync(ISpecification<TEntity, TKey> spec, CancellationToken ct = default)
+        {
+            var query = SpecificationEvaluator.CreateQuery(dbContext.Set<TEntity>(), spec);
+            return await query.FirstOrDefaultAsync(ct);
+        }
 
         public void Update(TEntity entity) => dbContext.Set<TEntity>().Update(entity);
 

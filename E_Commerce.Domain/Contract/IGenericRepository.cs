@@ -13,7 +13,9 @@ namespace E_Commerce.Domain.Contract
         void Update(TEntity entity);
         void Delete(TEntity entity);
         Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default);
+        Task<TEntity?> GetByIdAsync(ISpecification<TEntity, TKey> spec, CancellationToken ct = default);
         Task<IReadOnlyList<TEntity>> GetAllAsync(bool asNoTracking = false, CancellationToken ct = default);
+        Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, TKey> spec, CancellationToken ct = default);
 
     }
 }
