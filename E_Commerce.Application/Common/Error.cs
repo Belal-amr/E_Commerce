@@ -1,4 +1,6 @@
-﻿namespace E_Commerce.Application.Common
+﻿using System.Text.Json.Serialization;
+
+namespace E_Commerce.Application.Common
 {
     public sealed record Error(string Code,string Desctiption , ErrorType ErrorType = ErrorType.Failure)
     {
