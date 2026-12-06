@@ -16,7 +16,7 @@ namespace E_Commerce.Infrastructure.Repositories
     {
         public void Add(TEntity entity) => dbContext.Set<TEntity>().Add(entity);
 
-
+        
 
         public void Delete(TEntity entity)=> dbContext.Set<TEntity>().Remove(entity);
 
@@ -52,6 +52,11 @@ namespace E_Commerce.Infrastructure.Repositories
         }
 
         public void Update(TEntity entity) => dbContext.Set<TEntity>().Update(entity);
+
+        public Task<int> CountAsync(ISpecification<TEntity, TKey> spec, CancellationToken ct = default)
+        {
+            return SpecificationEvaluator.CreateQuery(dbContext.Set<TEntity>(), spec).CountAsync(ct);
+        }
 
 
     }
