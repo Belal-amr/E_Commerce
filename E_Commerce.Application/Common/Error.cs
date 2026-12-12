@@ -2,7 +2,7 @@
 
 namespace E_Commerce.Application.Common
 {
-    public sealed record Error(string Code,string Desctiption , ErrorType ErrorType = ErrorType.Failure)
+    public sealed record Error(string Code,string Description , ErrorType ErrorType = ErrorType.Failure)
     {
         public static Error Failure(string code = "General.Failure", string desctiption = "General Failure Has Occured")
         => new Error(code, desctiption);
