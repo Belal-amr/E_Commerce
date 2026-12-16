@@ -4,7 +4,10 @@ using E_Commerce.Application;
 using E_Commerce.Application.Profiles;
 using E_Commerce.Domain.Contract;
 using E_Commerce.Infrastructure;
+using E_Commerce.Infrastructure.Identity.Data;
+using E_Commerce.Infrastructure.Identity.Entites;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.FileProviders;
 using System.Threading.Tasks;
 
@@ -26,6 +29,10 @@ namespace E_Commerce.API
             builder.Services.AddSwaggerGen();
 
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
+
+            builder.Services.AddIdentityCore<ApplicationUser>()
+                            .AddRoles<IdentityRole>()
+                            .AddEntityFrameworkStores<StoreIdentityDbContext>();
 
             var app = builder.Build();
             await app.SeedAndMigrateDataAsync();

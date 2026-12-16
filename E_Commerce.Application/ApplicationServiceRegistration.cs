@@ -16,6 +16,7 @@ namespace E_Commerce.Application
         {
             services.AddAutoMapper(x => { }, typeof(ApplicationServiceRegistration).Assembly);
             services.AddScoped<IProductService, ProductService>();
+            services.AddScoped<IAuthenticationService, AuthenticationService>();
             return services;
         }
     }
